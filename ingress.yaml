@@ -4,6 +4,8 @@ metadata:
   name: python-app-ingress 
 
 spec: 
+  ingressClassName: nginx
+
   rules: 
     - http:
         paths: 
@@ -22,3 +24,19 @@ spec:
               name: python-app-service 
               port: 
                 number: 80      
+         
+        - path: /        
+          pathType: Prefix
+          backend: 
+            service: 
+              name: python-app-service 
+              port: 
+                number: 80
+        
+        - path: /health 
+          pathType: Prefix
+          backend: 
+            service: 
+              name: python-app-service 
+              port: 
+                number: 80       
